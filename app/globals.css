@@ -1325,6 +1325,11 @@ body:has(.gym-lightbox[open]) {
 .certifications > .eyebrow {
   margin-bottom: 10px;
 }
+.certifications a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .contact-section {
   margin-top: 110px;
   padding: 70px 0 76px;

@@ -511,6 +511,9 @@ export const capabilities = [
 ] as const;
 
 export const certifications = [
-  "Google Professional Data Analytics Certificate",
-  "Prompt Engineering for ChatGPT",
+  {
+    name: "Google Data Analytics Professional Certificate (Coursera, 2026)",
+    url: "https://coursera.org/verify/professional-cert/E3GRSLI6P2UK",
+  },
+  { name: "Prompt Engineering for ChatGPT" },
 ] as const;

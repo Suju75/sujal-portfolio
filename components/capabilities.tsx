@@ -17,7 +17,18 @@ export function Capabilities() {
       ))}
       <p className="certifications">
         <span className="eyebrow">CONTINUED LEARNING</span>
-        {certifications.join(" · ")}
+        {certifications.map((cert, i) => (
+          <span key={cert.name}>
+            {i > 0 ? " · " : null}
+            {"url" in cert ? (
+              <a href={cert.url} target="_blank" rel="noopener noreferrer">
+                {cert.name}
+              </a>
+            ) : (
+              cert.name
+            )}
+          </span>
+        ))}
       </p>
     </div>
   );
