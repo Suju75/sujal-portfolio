@@ -6,9 +6,10 @@ import { WorkLinkButton } from "./work-links";
 import { CopilotShowcase } from "./copilot-showcase";
 import { GymShowcase } from "./gym-showcase";
 import { GeminiShowcase } from "./gemini-showcase";
+import { OrkaShowcase } from "./orka-showcase";
 import { Reveal } from "./ui/reveal";
 export function WorkGrid() {
-  const [copilot, gym, stock, gemini] = work;
+  const [copilot, gym, stock, gemini, orka] = work;
   return (
     <div className="work-collection">
       <Reveal>
@@ -116,6 +117,39 @@ export function WorkGrid() {
               <p>
                 Admin Reports API <span>→</span> Apps Script <span>→</span> Looker
                 Studio
+              </p>
+            </div>
+          </div>
+        </article>
+      </Reveal>
+      <Reveal>
+        <article className="impact-project">
+          <div className="impact-copy">
+            <p className="eyebrow accent-iris">PROFESSIONAL IMPACT / PROJXON × AWS</p>
+            <h3>Completing Google Workspace.</h3>
+            <p>
+              OrkaOS builds the apps small teams are missing on top of
+              Workspace. Orka Sonar, built with AWS&rsquo;s engineering team,
+              shows whether the AI they pay for is actually used.
+            </p>
+            <Link href={`/work/${orka.slug}`} className="text-link">
+              Explore OrkaOS & Orka Sonar <Arrow />
+            </Link>
+            <small>Company product · live sites shown</small>
+          </div>
+          <div className="impact-evidence">
+            <OrkaShowcase compact />
+            <div className="impact-facts">
+              <div>
+                <strong>20</strong>
+                <span>apps in the suite</span>
+              </div>
+              <div>
+                <strong>AWS</strong>
+                <span>partner engineering</span>
+              </div>
+              <p>
+                Apps Script <span>→</span> clasp <span>→</span> Next.js portal
               </p>
             </div>
           </div>

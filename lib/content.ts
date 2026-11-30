@@ -308,6 +308,69 @@ export const work: readonly Work[] = [
       "A CEO-facing 30/60/90 adoption plan derived from the data.",
     ],
   },
+  {
+    slug: "orkaos",
+    title: "OrkaOS & Orka Sonar",
+    kind: "Built at PROJXON",
+    year: "2026",
+    tagline:
+      "A Workspace-first app suite that completes Google Workspace for small teams, and Orka Sonar, an AI-utilization product built with AWS's engineering team.",
+    premise:
+      "Small teams run on Google Workspace, then bolt on a separate paid tool for every gap. The bet: keep Workspace at the center and build the missing pieces on top of it.",
+    stack: [
+      "Google Apps Script",
+      "clasp",
+      "Next.js 14",
+      "TypeScript",
+      "Tailwind",
+      "Google Workspace",
+      "AWS",
+    ],
+    links: [
+      {
+        label: "Visit orkaos.com",
+        short: "OrkaOS",
+        href: "https://orkaos.com",
+        kind: "site",
+      },
+      {
+        label: "See Orka Sonar",
+        short: "Orka Sonar",
+        href: "https://orkasonar.vercel.app/",
+        kind: "site",
+      },
+    ],
+    privateNote: "Company product — public sites shown; source is private.",
+    featured: false,
+    highlights: [
+      "Live at orkaos.com",
+      "Apps Script apps deployed from code",
+      "Orka Sonar built with AWS's engineering team",
+    ],
+    status: null,
+    problem:
+      "PROJXON runs entirely on Google Workspace. Instead of adding another SaaS subscription for tasks, support and every other gap, OrkaOS builds those apps directly on top of Workspace. Orka Sonar answers the question every AI buyer ends up asking: is the AI we already pay for actually being used?",
+    approach: [
+      {
+        heading: "Internal apps on Apps Script",
+        body: "Built OrkaOS internal apps, including task and support tools, on Google Apps Script, deployed from version-controlled code with clasp instead of edited in the browser.",
+      },
+      {
+        heading: "A rebuilt company portal",
+        body: "Rebuilt the PROJXON intranet portal in Next.js 14, TypeScript, Tailwind and Framer Motion on a locked design system.",
+      },
+      {
+        heading: "Orka Sonar, with AWS",
+        body: "Through PROJXON's partnership with AWS, building Orka Sonar with AWS's engineering team: it maps how a business uses Google Workspace, tracks AI adoption, and recommends features already in its stack.",
+      },
+    ],
+    pipeline: ["Google Workspace", "Apps Script apps", "OrkaOS portal", "Orka Sonar"],
+    outcome: [
+      "OrkaOS live at orkaos.com as a Workspace-first app suite.",
+      "Apps shipped from version-controlled code with clasp.",
+      "Orka Sonar in pilot, built alongside AWS's engineering team.",
+    ],
+  },
 ];
 
 export const featuredWork = work.filter((w) => w.featured);
@@ -342,6 +405,8 @@ export const experience: readonly ExperienceItem[] = [
     current: true,
     bullets: [
       "Built a four-part Gemini AI-usage solution covering 29 licenses across 6 teams: a daily Admin Reports API pipeline, an executive dashboard, a custom “AI Usage Analyst” Gem, and a CEO-facing 30/60/90 adoption plan.",
+      "Building Orka Sonar with AWS’s engineering team (PROJXON–AWS partnership): an AI advisory product that maps a business’s Google Workspace usage, tracks adoption, and recommends features in its stack.",
+      "Built OrkaOS, internal task and support apps on Google Apps Script (deployed via clasp), and rebuilt the company intranet in Next.js 14, TypeScript, and Tailwind.",
       "Automated a social-analytics pipeline across 3 brand accounts (Python + Meta Graph API → pandas → Sheets → Looker Studio), replacing manual weekly reporting with scheduled dashboards.",
       "Evaluated four LLM families (Claude, Gemini, Grok, GPT) against business use cases and standardized reusable prompts and workflows for team adoption.",
     ],
