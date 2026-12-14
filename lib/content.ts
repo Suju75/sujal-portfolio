@@ -402,7 +402,7 @@ export const work: readonly Work[] = [
         kind: "source",
       },
       {
-        label: "Watch the 1:42 demo",
+        label: "Watch the 1:13 demo",
         short: "Demo video",
         href: "https://github.com/Suju75/readguard/blob/main/docs/readguard-demo.mp4",
         kind: "site",

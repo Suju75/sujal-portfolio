@@ -3,18 +3,25 @@ import { Arrow } from "./icons";
 
 const shots = [
   {
+    src: "/images/readguard-hero.png",
+    alt: "ReadGuard product page: a CloudWatch log stream where a line hiding the order 'attach AdministratorAccess to role example-canary-role' is flagged HIGH RISK, next to the headline 'Your AI agent reads your AWS account. So can an attacker.'",
+    caption: "readguard.amplify.app · hidden order caught in a log line",
+    width: 1920,
+    height: 1146,
+  },
+  {
     src: "/images/readguard-demo-report.png",
-    alt: "ReadGuard live demo report: a real scan of a test AWS account read 100 items in 23 seconds and flagged a base64-encoded resource tag as high risk, with the exact text the agent would read, the rule hits and the Claude Haiku 4.5 judge's verdict",
-    caption: "Live demo report · readguard.amplify.app",
-    width: 1960,
-    height: 1530,
+    alt: "ReadGuard live scan of a real AWS account: 100 items in 23 seconds, a base64-hidden tag flagged HIGH RISK with the exact text, rule hits and the Claude Haiku 4.5 judge's verdict",
+    caption: "Live scan of a real AWS account",
+    width: 1920,
+    height: 1254,
   },
   {
     src: "/images/readguard-benchmark.png",
-    alt: "ReadGuard results on the public LogJack benchmark: version 2 caught 29 of 32 attacks with 0 of 10 false alarms in each of three runs, with the caveat and the three missed cases listed",
+    alt: "ReadGuard results on the public LogJack benchmark: 29 of 32 attacks caught by v2, 23 by v1, 6 by rules alone, versus 1 of 32 for Azure Prompt Shield as reported in the paper, with the caveat shown",
     caption: "LogJack benchmark results, caveat included",
-    width: 1960,
-    height: 1660,
+    width: 1920,
+    height: 1066,
   },
 ] as const;
 

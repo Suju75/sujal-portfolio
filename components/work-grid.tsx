@@ -51,7 +51,7 @@ export function WorkGrid() {
               rel="noreferrer"
               className="quiet-link"
             >
-              Watch the 1:42 demo <Arrow diagonal />
+              Watch the 1:13 demo <Arrow diagonal />
             </a>
           </div>
         </article>
