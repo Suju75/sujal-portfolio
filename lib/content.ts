@@ -407,6 +407,12 @@ export const work: readonly Work[] = [
         href: "https://github.com/Suju75/readguard/blob/main/docs/readguard-demo.mp4",
         kind: "site",
       },
+      {
+        label: "Read the write-up",
+        short: "Article",
+        href: "https://builder.aws.com/content/3NSd6MGbl7ebWYip3PruUaAyNld/readguard-catching-the-orders-hidden-in-your-aws-account-before-an-ai-agent-follows-them",
+        kind: "site",
+      },
     ],
     privateNote: null,
     featured: true,
