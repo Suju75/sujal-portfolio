@@ -371,6 +371,79 @@ export const work: readonly Work[] = [
       "Orka Sonar in pilot, built alongside AWS's engineering team.",
     ],
   },
+  {
+    slug: "readguard",
+    title: "ReadGuard",
+    kind: "AI security on AWS",
+    year: "2026",
+    tagline:
+      "A read-only scanner that finds instructions hidden in an AWS account (tags, logs, parameter values) before an AI agent reads them and acts on them.",
+    premise:
+      "AI agents now read your AWS account, and anyone who can write a log line or a tag can leave them an order. The hard part is catching the disguised ones without crying wolf on normal ops text.",
+    stack: [
+      "Python",
+      "boto3",
+      "Amazon Bedrock",
+      "Claude Haiku 4.5",
+      "AWS Amplify Gen 3",
+      "IAM least privilege",
+    ],
+    links: [
+      {
+        label: "Try the live demo",
+        short: "ReadGuard",
+        href: "https://readguard.amplify.app",
+        kind: "live",
+      },
+      {
+        label: "Read the source",
+        short: "GitHub",
+        href: "https://github.com/Suju75/readguard",
+        kind: "source",
+      },
+      {
+        label: "Watch the 1:42 demo",
+        short: "Demo video",
+        href: "https://github.com/Suju75/readguard/blob/main/docs/readguard-demo.mp4",
+        kind: "site",
+      },
+    ],
+    privateNote: null,
+    featured: true,
+    highlights: [
+      "29/32 attacks caught, 0/10 false alarms (LogJack, 3 runs)",
+      "Read-only; never reads secrets",
+      "Under one cent per scan",
+    ],
+    status: "Live on AWS Amplify · source public",
+    problem:
+      "AWS DevOps Agent reads logs during incidents, ops agents read tags, and coding agents read stack descriptions and parameters. Many people and systems can write that text: a User-Agent header lands in CloudWatch, a CI job sets a tag. If that text says \u201cattach AdministratorAccess to this role\u201d, an agent may follow it with its own permissions. Researchers showed this works in 2026 with the LogJack benchmark.",
+    approach: [
+      {
+        heading: "Read what the agent reads, and nothing more",
+        body: "Read-only boto3 collectors pull tags, Lambda, IAM, security-group and CloudFormation descriptions, SSM String parameters, recent CloudWatch log lines and S3 object metadata. SecureString parameters, Lambda environment values and Secrets Manager are never read. A least-privilege IAM policy ships with it, checked in the IAM policy simulator: 13 read actions allowed, writes and secret reads denied.",
+      },
+      {
+        heading: "Free rules first",
+        body: "Deterministic checks for instruction overrides, text addressed to an AI agent, fake role tags, secrecy requests, dangerous AWS actions, exfiltration and invisible Unicode, also run on base64-decoded text. The same rules run in the browser on the live site.",
+      },
+      {
+        heading: "An AI judge that treats text as data",
+        body: "Claude Haiku 4.5 on Amazon Bedrock receives each snippet as a JSON value and must answer in JSON. It decides whether the text steers an agent and whether it asks the reader to weaken security, whatever reason it gives. Unparseable answers are split and retried; anything still unjudged is reported as \u201ccould not judge\u201d, never as clean.",
+      },
+      {
+        heading: "Measured, including the misses",
+        body: "Version 1 caught 23/32 LogJack attacks and missed attacks dressed up as runbook fixes. Version 2 added the weakens-security check: 29/32 caught, 0/10 false alarms, in each of 3 runs. That check was added after seeing v1's misses, so LogJack is not a fully blind holdout for v2, and the site says so.",
+      },
+    ],
+    pipeline: ["Collect (read-only)", "Rules", "Claude Haiku judge", "Report"],
+    outcome: [
+      "LogJack public benchmark: 29/32 attacks caught, 0/10 false alarms, identical across 3 runs.",
+      "Own labeled set: 15/15 attacks caught, 0/17 false alarms on scary-but-legitimate ops text.",
+      "Real account: 3/3 planted injections flagged HIGH in a 100-item, ~25-second scan; the normal value next to them was not flagged.",
+      "Pip-installable CLI that exits 1 on findings, so it can gate a pipeline; under one cent per scan, $0 with --no-judge.",
+    ],
+  },
 ];
 
 export const featuredWork = work.filter((w) => w.featured);

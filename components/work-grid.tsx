@@ -7,11 +7,55 @@ import { CopilotShowcase } from "./copilot-showcase";
 import { GymShowcase } from "./gym-showcase";
 import { GeminiShowcase } from "./gemini-showcase";
 import { OrkaShowcase } from "./orka-showcase";
+import { ReadGuardShowcase } from "./readguard-showcase";
 import { Reveal } from "./ui/reveal";
 export function WorkGrid() {
-  const [copilot, gym, stock, gemini, orka] = work;
+  const [copilot, gym, stock, gemini, orka, readguard] = work;
   return (
     <div className="work-collection">
+      <Reveal>
+        <article className="feature-project readguard-feature">
+          <div className="project-story">
+            <p className="eyebrow accent-mint">NEW / AI SECURITY ON AWS</p>
+            <h3>{readguard.title}</h3>
+            <p className="project-deck">
+              Agents read your account.
+              <br />
+              So does ReadGuard.
+            </p>
+            <p className="project-description">
+              A read-only scanner that finds instructions hidden in AWS tags,
+              logs and parameter values before an AI agent reads them and acts.
+            </p>
+            <ul className="feature-points">
+              <li>29/32 attacks caught, 0/10 false alarms on LogJack</li>
+              <li>Fixed rules + Claude Haiku 4.5 judge on Bedrock</li>
+              <li>Read-only IAM policy; never reads secrets</li>
+            </ul>
+            <p className="stack-line">
+              Python / boto3 / Amazon Bedrock / Amplify Gen 3
+            </p>
+            <div className="project-actions">
+              <WorkLinkButton link={readguard.links[0]} />
+              <WorkLinkButton link={readguard.links[1]} />
+              <Link className="text-link" href={`/work/${readguard.slug}`}>
+                Read case study <Arrow />
+              </Link>
+            </div>
+            <a
+              href={readguard.links[2].href}
+              target="_blank"
+              rel="noreferrer"
+              className="quiet-link"
+            >
+              Watch the 1:42 demo <Arrow diagonal />
+            </a>
+          </div>
+          <div className="readguard-visual">
+            <ReadGuardShowcase compact />
+          </div>
+        </article>
+      </Reveal>
       <Reveal>
         <article className="feature-project copilot-feature">
           <div className="project-story">
@@ -46,9 +90,6 @@ export function WorkGrid() {
       </Reveal>
       <Reveal>
         <article className="feature-project gym-feature">
-          <div className="gym-visual">
-            <GymShowcase />
-          </div>
           <div className="project-story">
             <p className="eyebrow accent-mint">SHIPPED / IOS PRODUCT</p>
             <div className="gym-project-title">
@@ -86,6 +127,9 @@ export function WorkGrid() {
             >
               Visit thegymbuddy.in <Arrow diagonal />
             </a>
+          </div>
+          <div className="gym-visual">
+            <GymShowcase />
           </div>
         </article>
       </Reveal>

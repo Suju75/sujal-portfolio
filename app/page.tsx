@@ -12,7 +12,7 @@ export default function Home() {
         id="work"
         label="SELECTED WORK"
         title="Ideas, built into reality."
-        intro="Applied AI, a shipped product, and systems that support business decisions."
+        intro="AI security on AWS, applied AI, a shipped product, and systems that support business decisions."
       >
         <WorkGrid />
       </Section>

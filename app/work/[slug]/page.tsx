@@ -9,6 +9,7 @@ import { ReasoningTrace } from "@/components/reasoning-trace";
 import { GymShowcase } from "@/components/gym-showcase";
 import { GeminiShowcase } from "@/components/gemini-showcase";
 import { OrkaShowcase } from "@/components/orka-showcase";
+import { ReadGuardShowcase } from "@/components/readguard-showcase";
 import { StockAgentFlow } from "@/components/stock-agent-flow";
 import { Arrow } from "@/components/icons";
 export function generateStaticParams() {
@@ -94,6 +95,7 @@ export default async function CaseStudy({
       <div className="case-body">
         {item.slug === "gemini-adoption-system" ? <GeminiShowcase /> : null}
         {item.slug === "orkaos" ? <OrkaShowcase /> : null}
+        {item.slug === "readguard" ? <ReadGuardShowcase /> : null}
         <section className="case-section">
           <h2>The problem</h2>
           <p>{item.problem}</p>
