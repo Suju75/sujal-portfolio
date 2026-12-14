@@ -15,6 +15,9 @@ export function WorkGrid() {
     <div className="work-collection">
       <Reveal>
         <article className="feature-project readguard-feature">
+          <div className="readguard-visual">
+            <ReadGuardShowcase compact />
+          </div>
           <div className="project-story">
             <p className="eyebrow accent-mint">NEW / AI SECURITY ON AWS</p>
             <h3>{readguard.title}</h3>
@@ -50,9 +53,6 @@ export function WorkGrid() {
             >
               Watch the 1:42 demo <Arrow diagonal />
             </a>
-          </div>
-          <div className="readguard-visual">
-            <ReadGuardShowcase compact />
           </div>
         </article>
       </Reveal>
@@ -90,6 +90,9 @@ export function WorkGrid() {
       </Reveal>
       <Reveal>
         <article className="feature-project gym-feature">
+          <div className="gym-visual">
+            <GymShowcase />
+          </div>
           <div className="project-story">
             <p className="eyebrow accent-mint">SHIPPED / IOS PRODUCT</p>
             <div className="gym-project-title">
@@ -128,9 +131,6 @@ export function WorkGrid() {
               Visit thegymbuddy.in <Arrow diagonal />
             </a>
           </div>
-          <div className="gym-visual">
-            <GymShowcase />
-          </div>
         </article>
       </Reveal>
       <Reveal>
@@ -167,7 +167,7 @@ export function WorkGrid() {
         </article>
       </Reveal>
       <Reveal>
-        <article className="impact-project">
+        <article className="impact-project impact-flip">
           <div className="impact-copy">
             <p className="eyebrow accent-iris">PROFESSIONAL IMPACT / PROJXON × AWS</p>
             <h3>Completing Google Workspace.</h3>
