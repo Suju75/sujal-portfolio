@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sujal Jethva — Resume</title>
+<!-- Source of truth for ~/Downloads/SujalJethva.pdf (the file the job bot uploads).
+     Render: node ~/JobBot/render_resume.js <this file> <out.pdf> <out.png> -->
+<style>
+  @page { size: Letter; margin: .45in .55in .4in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { color: #000; background: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.24; }
+  h1 { margin: 0 0 3px; font-size: 19pt; line-height: 1.05; }
+  .contact { margin: 0 0 4px; font-size: 9.3pt; line-height: 1.35; }
+  a { color: inherit; text-decoration: underline; }
+  .contact a { text-decoration: none; }
+  h2 { margin: 7px 0 3px; padding-bottom: 1.5px; border-bottom: 1px solid #000; font-size: 10.6pt; line-height: 1; }
+  .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-top: 2px; }
+  .head .r { white-space: nowrap; }
+  ul { margin: 1px 0 3px; padding-left: 15px; }
+  li { margin: .6px 0; }
+  .skills p { margin: 1.2px 0; }
+</style>
+</head>
+<body>
+  <h1>Sujal Jethva</h1>
+  <div class="contact">
+    Dallas, TX | (214) 899-7210 | <a href="mailto:jethvasujal86@gmail.com">jethvasujal86@gmail.com</a><br>
+    <a href="https://www.linkedin.com/in/sujal-jethva-1116-">linkedin.com/in/sujal-jethva-1116-</a> | <a href="https://github.com/Suju75">github.com/Suju75</a> | <a href="https://sujal-jethva.vercel.app">sujal-jethva.vercel.app</a>
+  </div>
+
+  <h2>EDUCATION</h2>
+  <div class="head"><div><b>The University of Texas at Dallas</b>, M.S. Business Analytics (AI Flex), GPA 3.4</div><div class="r">Aug 2025 – May 2027 | Dallas, TX</div></div>
+  <div class="head"><div><b>Veer Narmad South Gujarat University</b>, Bachelor of Computer Applications | GRE 336/340</div><div class="r">Feb 2025 | Surat, India</div></div>
+
+  <h2>EXPERIENCE</h2>
+  <div class="head"><div><b>AI Specialist Intern</b>, PROJXON (business optimization consulting)</div><div class="r">Jun 2026 – Present | Dallas, TX</div></div>
+  <ul>
+    <li>Built a system to track <b>Gemini use across 29 licenses and 6 teams</b>: a daily Admin Reports API pipeline, an executive dashboard, a custom "AI Usage Analyst" Gem and a CEO 30/60/90-day adoption plan.</li>
+    <li>Building <b>Orka Sonar with AWS's engineering team</b>: an AI advisory product that maps how a business uses Google Workspace, tracks adoption and recommends features.</li>
+    <li>Built <b>OrkaOS</b>, internal task and support apps on Google Apps Script (deployed with clasp), and <b>rebuilt the company intranet</b> in Next.js 14, TypeScript and Tailwind.</li>
+    <li><b>Replaced manual weekly reporting</b> for 3 brand social accounts with scheduled dashboards (Python, Meta Graph API, pandas, Sheets, Looker Studio).</li>
+    <li><b>Tested Claude, Gemini, Grok and GPT</b> on the team's use cases and wrote shared prompts and workflows.</li>
+  </ul>
+  <div class="head"><div><b>Data Analyst</b>, Bharat Futurist AI</div><div class="r">Jun 2024 – Jun 2025 | Surat, India</div></div>
+  <ul>
+    <li>Analyzed <b>120K+ operational records</b> with SQL (CTEs, window functions) and Python to build forecasting logic, <b>improving accuracy by 30%</b> and supporting director-level decisions.</li>
+    <li>Automated SQL reporting from 5+ sources and built KPI dashboards in Power BI, <b>cutting manual effort by 35% and turnaround time by 30%</b>.</li>
+  </ul>
+  <div class="head"><div><b>Software &amp; Data Intern</b>, TOPS Technologies Pvt. Ltd</div><div class="r">Mar 2024 – Jun 2024 | Surat, India</div></div>
+  <ul>
+    <li>Built <b>full-stack web apps</b> with Java, Spring Boot, React and MySQL, including REST APIs.</li>
+    <li>Automated SQL reporting and tuned slow queries, <b>reducing manual reporting effort by 60%</b>.</li>
+  </ul>
+
+  <h2>PROJECTS</h2>
+  <div class="head"><div><b>ReadGuard</b> | Python, boto3, Amazon Bedrock (Claude Haiku 4.5), AWS IAM, AWS Amplify</div><div class="r"><a href="https://readguard.amplify.app">Live demo</a> | <a href="https://github.com/Suju75/readguard">GitHub</a></div></div>
+  <ul>
+    <li>Built an open-source, read-only scanner that finds <b>prompt injections hidden in AWS logs, tags and parameters</b> before AI agents read and act on them, using fixed rules plus an <b>LLM judge on Amazon Bedrock</b>.</li>
+    <li><b>Caught 29/32 attacks with 0/10 false alarms</b> on the public LogJack benchmark (same result in 3 runs) and 3/3 injections planted in a live AWS account, at <b>under $0.01 per 100-item scan</b>.</li>
+    <li>Shipped as a pip-installable CLI with a <b>least-privilege IAM policy</b> and CI exit codes, plus a live demo on AWS Amplify; entered in the <b>AWS Amplify Your Ideas hackathon</b>.</li>
+  </ul>
+  <div class="head"><div><b>Analytics Copilot</b> | Python, FastAPI, Claude and Gemini APIs, PostgreSQL/pgvector, Streamlit</div><div class="r"><a href="https://github.com/Suju75/analytics-copilot">GitHub</a></div></div>
+  <ul>
+    <li>Answers plain-English business questions by routing each one to <b>SQL, document search (RAG) or both</b>, and <b>shows the evidence</b>: the SQL, tables, charts and source links.</li>
+    <li><b>Text-to-SQL with safety limits</b> (SELECT-only, read-only, timeouts, automatic retry), semantic search over pgvector with local embeddings, and <b>a test set that checks routing and number accuracy</b>.</li>
+  </ul>
+  <div class="head"><div><b>Indian Stock Selection Agent</b> | Python, LLM agents, Telegram</div><div class="r">Private repo, available on request</div></div>
+  <ul>
+    <li><b>Separate agents screen, challenge and decide</b> on Nifty 100 stocks through quantitative filters, a devil's-advocate scoring step and a pass/fail gate against false positives. Results go to Telegram; paper trading only.</li>
+  </ul>
+  <div class="head"><div><b>The Gym Buddy OS</b> | React Native (Expo), Prisma, PostgreSQL, Docker</div><div class="r"><a href="https://apps.apple.com/app/the-gym-buddy-os/id6808116640">App Store v1.0</a> | <a href="https://thegymbuddy.in">thegymbuddy.in</a></div></div>
+  <ul>
+    <li><b>Shipped a multi-gym iOS app</b> (App Store) with owner, trainer and member roles and per-gym data isolation.</li>
+    <li>Built the <b>backend API, role dashboards and release pipeline</b> (EAS builds, App Store Connect).</li>
+  </ul>
+
+  <h2>SKILLS</h2>
+  <div class="skills">
+    <p><b>AI:</b> RAG, LLM tool calling, AI agents and automation, text-to-SQL, prompt engineering, prompt-injection defense, LLM evaluation and benchmarking, guardrails, pgvector, embeddings and semantic search, Claude, OpenAI and Gemini APIs</p>
+    <p><b>Cloud (AWS):</b> Amazon Bedrock, Bedrock AgentCore, AWS Amplify, IAM (least privilege), CloudFormation, CloudWatch, S3, ECR, boto3, AWS CLI</p>
+    <p><b>Programming:</b> Python (pandas, NumPy, scikit-learn), SQL (CTEs, window functions), Java, Spring Boot, React, React Native, FastAPI, Streamlit, REST APIs</p>
+    <p><b>Data and BI:</b> Power BI, Tableau, Looker Studio, ETL, data modeling, KPI reporting, statistical analysis, predictive modeling, data visualization</p>
+    <p><b>Tools:</b> PostgreSQL, MySQL, Prisma, Docker, Git and GitHub, Google Apps Script, Meta Graph API, Excel</p>
+    <p><b>Certifications:</b> <a href="https://coursera.org/verify/professional-cert/E3GRSLI6P2UK">Google Data Analytics Professional Certificate</a> (Coursera, 2026); Prompt Engineering for ChatGPT</p>
+  </div>
+</body>
+</html>
