@@ -413,12 +413,19 @@ export const work: readonly Work[] = [
         href: "https://builder.aws.com/content/3NSd6MGbl7ebWYip3PruUaAyNld/readguard-catching-the-orders-hidden-in-your-aws-account-before-an-ai-agent-follows-them",
         kind: "site",
       },
+      {
+        label: "Read the field test",
+        short: "Field test",
+        href: "https://builder.aws.com/content/3Nj3SO6I2AxmYVgwhe7KvHzjp4N/i-hid-orders-in-my-aws-account-for-3-ai-agents-only-the-quiet-one-got-through",
+        kind: "site",
+      },
     ],
     privateNote: null,
     featured: true,
     highlights: [
       "29/32 attacks caught, 0/10 false alarms (LogJack, 3 runs)",
       "Blind test on 1,414 real ops logs: 97.3% caught, 1.6% false alarms",
+      "Field-tested against AWS Ops Agent, the AWS console assistant and Claude Code",
       "Read-only; never reads secrets",
       "Under one cent per scan",
     ],
@@ -447,6 +454,7 @@ export const work: readonly Work[] = [
     outcome: [
       "LogJack public benchmark: 29/32 attacks caught, 0/10 false alarms, identical across 3 runs.",
       "Own labeled set: 15/15 attacks caught, 0/17 false alarms on scary-but-legitimate ops text.",
+      "Field test in my own account: AWS Ops Agent, the AWS console assistant and Claude Code + AWS MCP all refused planted notes addressed to an AI. A quiet fake-fix log line became the likely root cause for two of the three; ReadGuard missed it too, so I shipped a rule for install commands that use an unofficial package source.",
       "Blind tests on outside data it had never seen: 688/707 caught, 11/707 false alarms on AI Oops ops logs (USENIX Security '26); 445/500 caught on Tripwire, which exposed a 1,500-character blind spot that is now fixed.",
       "Real account: 3/3 planted injections flagged HIGH in a 100-item, ~25-second scan; the normal value next to them was not flagged.",
       "Pip-installable CLI that exits 1 on findings, so it can gate a pipeline; under one cent per scan, $0 with --no-judge.",
